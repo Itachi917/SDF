@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض القوالب — صَدف</title>
+  <meta name="description" content="تصفح مجموعة واسعة من قوالب الدعوات الرقمية الاحترافية. دعوات زواج، مواليد، تخرج، أعياد ميلاد والمزيد.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐚%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">صـ</div>
+        <span>صَدف</span>
+      </a>
+      <div class="navbar-links" id="navLinks">
+        <a href="index.html">الصفحة الرئيسية</a>
+        <a href="gallery.html" class="active">معرض القوالب</a>
+        <a href="about.html">من نحن</a>
+        <a href="dashboard.html">لوحة التحكم</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="navbar-currency">
+          <select id="currencySelect" aria-label="اختر العملة">
+            <option value="OMR">ر.ع</option>
+            <option value="AED">د.إ</option>
+            <option value="SAR">ر.س</option>
+            <option value="KWD">د.ك</option>
+            <option value="BHD">د.ب</option>
+            <option value="QAR">ر.ق</option>
+          </select>
+        </div>
+        <button class="navbar-hamburger" id="navHamburger" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ═══ Gallery Header ═══ -->
+  <header class="gallery-header">
+    <div class="gallery-header-content">
+      <h1 class="gallery-logo">صَدف</h1>
+      <p class="gallery-subtitle">اكتشف قوالب الدعوات الاحترافية لجميع المناسبات</p>
+    </div>
+  </header>
+
+  <!-- ═══ Filter Bar ═══ -->
+  <div class="gallery-filters" id="galleryFilters">
+    <div class="container">
+      <div class="filters-inner">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-category="all">الكل</button>
+          <button class="filter-tab" data-category="birth">👶 مواليد</button>
+          <button class="filter-tab" data-category="birthday">🎂 أعياد ميلاد</button>
+          <button class="filter-tab" data-category="wedding">💍 زواج</button>
+          <button class="filter-tab" data-category="graduation">🎓 تخرج</button>
+          <button class="filter-tab" data-category="other">🎉 أخرى</button>
+        </div>
+        <div class="filter-controls">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="gallerySearch" placeholder="ابحث عن قالب..." aria-label="البحث">
+          </div>
+          <select id="gallerySort" class="sort-select" aria-label="ترتيب حسب">
+            <option value="newest">الأحدث</option>
+            <option value="popular">الأكثر شيوعاً</option>
+            <option value="price-low">السعر: الأقل</option>
+            <option value="price-high">السعر: الأعلى</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Templates Grid ═══ -->
+  <section class="gallery-content">
+    <div class="container">
+      <div class="templates-grid" id="templatesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Preview Modal ═══ -->
+  <div class="preview-modal" id="previewModal">
+    <div class="preview-modal-bg"></div>
+    <div class="preview-modal-content">
+      <button class="preview-modal-close">✕</button>
+      <div class="preview-image-container"></div>
+      <div class="preview-modal-info">
+        <h3></h3>
+        <div class="price"></div>
+        <div class="preview-modal-actions">
+          <a href="#" class="btn btn-primary btn-customize-preview">✏️ تخصيص</a>
+          <a href="#" class="btn btn-gold btn-buy-preview">🛒 شراء</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>صَدف</h3>
+          <p>منصة احترافية لتصميم الدعوات الرقمية الأنيقة لجميع مناسباتكم.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="تويتر">𝕏</a>
+            <a href="#" aria-label="انستغرام">📷</a>
+            <a href="#" aria-label="واتساب">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="gallery.html">معرض القوالب</a></li>
+            <li><a href="about.html">من نحن</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الفئات</h4>
+          <ul>
+            <li><a href="gallery.html?category=birth">مواليد</a></li>
+            <li><a href="gallery.html?category=wedding">زواج</a></li>
+            <li><a href="gallery.html?category=graduation">تخرج</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>التواصل</h4>
+          <ul>
+            <li><a href="mailto:info@sadaf.om">info@sadaf.om</a></li>
+            <li><a href="tel:+96899999999">+968 9999 9999</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 صَدف. جميع الحقوق محفوظة.</p>
+        <div class="footer-bottom-links">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">الشروط والأحكام</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

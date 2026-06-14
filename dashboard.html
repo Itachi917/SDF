@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — صَدف</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐚%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══ Login Screen ═══ -->
+  <div class="dash-login" id="dashLogin">
+    <div class="dash-login-card">
+      <div class="dash-login-logo">صَدف</div>
+      <p class="dash-login-subtitle">🔒 لوحة التحكم — تسجيل الدخول</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">اسم المستخدم</label>
+          <input type="text" id="loginUser" class="form-input" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <input type="password" id="loginPass" class="form-input" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+        </div>
+        <p class="dash-login-error" id="loginError">❌ اسم المستخدم أو كلمة المرور غير صحيحة</p>
+        <button type="submit" class="btn btn-primary btn-lg">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ Dashboard ═══ -->
+  <div class="dashboard" id="dashboard">
+
+    <!-- ─── Sidebar ─── -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-logo">⚙️ صَدف</div>
+
+      <nav class="dash-nav">
+        <button class="dash-nav-item active" data-panel="analytics">
+          <span class="nav-icon">📊</span> الإحصائيات
+        </button>
+        <button class="dash-nav-item" data-panel="templates">
+          <span class="nav-icon">📋</span> إدارة القوالب
+        </button>
+        <button class="dash-nav-item" data-panel="categories">
+          <span class="nav-icon">📁</span> إدارة الفئات
+        </button>
+        <button class="dash-nav-item" data-panel="pricing">
+          <span class="nav-icon">💰</span> إدارة الأسعار
+        </button>
+        <button class="dash-nav-item" data-panel="watermark">
+          <span class="nav-icon">🔒</span> العلامة المائية
+        </button>
+        <button class="dash-nav-item" data-panel="sales">
+          <span class="nav-icon">🛒</span> إدارة المبيعات
+        </button>
+      </nav>
+
+      <div class="dash-logout">
+        <button class="dash-nav-item" id="logoutBtn">
+          <span class="nav-icon">🚪</span> تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+
+    <!-- ─── Main Content ─── -->
+    <main class="dash-main">
+      <div class="dash-header">
+        <h1>📊 الإحصائيات</h1>
+        <div class="dash-header-actions">
+          <a href="index.html" class="btn btn-sm" style="background:var(--clr-surface-alt);color:var(--clr-text);">↩ الرئيسية</a>
+        </div>
+      </div>
+
+      <!-- ═══ Analytics Panel ═══ -->
+      <div class="dash-panel active" id="panel-analytics">
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon purple">📋</div>
+            <div class="dash-stat-info">
+              <h3 id="statTemplates">0</h3>
+              <p>إجمالي القوالب</p>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon gold">🛒</div>
+            <div class="dash-stat-info">
+              <h3 id="statSales">0</h3>
+              <p>إجمالي المبيعات</p>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon green">💰</div>
+            <div class="dash-stat-info">
+              <h3 id="statRevenue">0</h3>
+              <p>الإيرادات</p>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon blue">📥</div>
+            <div class="dash-stat-info">
+              <h3 id="statDownloads">0</h3>
+              <p>التحميلات</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-charts">
+          <div class="dash-chart-card">
+            <h3>📈 الإيرادات الشهرية</h3>
+            <canvas id="salesChart"></canvas>
+          </div>
+          <div class="dash-chart-card">
+            <h3>📊 القوالب حسب الفئة</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Templates Panel ═══ -->
+      <div class="dash-panel" id="panel-templates">
+        <div class="dash-table-card">
+          <div class="dash-table-header">
+            <h3>قائمة القوالب</h3>
+            <button class="btn btn-primary btn-sm" onclick="DashboardPage.addTemplate()">+ إضافة قالب</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>معاينة</th>
+                  <th>الاسم</th>
+                  <th>الفئة</th>
+                  <th>السعر</th>
+                  <th>المشاهدات</th>
+                  <th>المبيعات</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="templatesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Categories Panel ═══ -->
+      <div class="dash-panel" id="panel-categories">
+        <div class="dash-table-card" style="padding:1.5rem;">
+          <div class="dash-table-header" style="padding:0 0 1rem 0;">
+            <h3>الفئات المتاحة</h3>
+          </div>
+          <div id="categoriesList"></div>
+        </div>
+      </div>
+
+      <!-- ═══ Pricing Panel ═══ -->
+      <div class="dash-panel" id="panel-pricing">
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>📄 سعر PDF</h3>
+            <div class="form-group">
+              <label class="form-label">السعر الافتراضي (ر.ع)</label>
+              <input type="number" id="pricingPdf" class="form-input" step="0.5" min="0">
+            </div>
+          </div>
+          <div class="pricing-card">
+            <h3>🖼️ سعر الصورة</h3>
+            <div class="form-group">
+              <label class="form-label">السعر الافتراضي (ر.ع)</label>
+              <input type="number" id="pricingImg" class="form-input" step="0.5" min="0">
+            </div>
+          </div>
+          <div class="pricing-card">
+            <h3>🏷️ خصم</h3>
+            <div class="form-group">
+              <label class="form-label">نسبة الخصم (%)</label>
+              <input type="number" id="pricingDiscount" class="form-input" step="1" min="0" max="100">
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn btn-primary" id="savePricing">💾 حفظ الأسعار</button>
+        </div>
+      </div>
+
+      <!-- ═══ Watermark Panel ═══ -->
+      <div class="dash-panel" id="panel-watermark">
+        <div class="watermark-editor">
+          <div class="watermark-controls">
+            <div class="card" style="padding:1.5rem;">
+              <h3 style="margin-bottom:1rem;">⚙️ إعدادات العلامة المائية</h3>
+
+              <div class="form-group">
+                <label class="form-label">النص</label>
+                <input type="text" id="wmText" class="form-input" value="صَدف">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الخط</label>
+                <select id="wmFont" class="form-select">
+                  <option value="Reem Kufi">Reem Kufi</option>
+                  <option value="Cairo">Cairo</option>
+                  <option value="Tajawal">Tajawal</option>
+                  <option value="Almarai">Almarai</option>
+                  <option value="Changa">Changa</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الحجم: <span data-display="wmSize">40px</span></label>
+                <input type="range" id="wmSize" min="10" max="100" value="40" style="width:100%">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">اللون</label>
+                <input type="color" id="wmColor" value="#1E40AF" style="width:60px;height:40px;">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الشفافية: <span data-display="wmOpacity">12%</span></label>
+                <input type="range" id="wmOpacity" min="0.01" max="1" step="0.01" value="0.12" style="width:100%">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الدوران: <span data-display="wmRotation">-30°</span></label>
+                <input type="range" id="wmRotation" min="-180" max="180" value="-30" style="width:100%">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الموقع الأفقي: <span data-display="wmX">50%</span></label>
+                <input type="range" id="wmX" min="0" max="100" value="50" style="width:100%">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الموقع العمودي: <span data-display="wmY">50%</span></label>
+                <input type="range" id="wmY" min="0" max="100" value="50" style="width:100%">
+              </div>
+
+              <div class="form-group" style="display:flex;align-items:center;gap:0.75rem;">
+                <input type="checkbox" id="wmEnabled" checked style="width:20px;height:20px;">
+                <label for="wmEnabled" class="form-label" style="margin:0;">تفعيل العلامة المائية</label>
+              </div>
+
+              <button class="btn btn-primary" id="saveWatermark" style="width:100%;margin-top:1rem;">💾 حفظ الإعدادات</button>
+            </div>
+          </div>
+
+          <div class="watermark-preview">
+            <canvas id="wmPreviewCanvas" width="400" height="500"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Sales Panel ═══ -->
+      <div class="dash-panel" id="panel-sales">
+        <div class="dash-table-card">
+          <div class="dash-table-header">
+            <h3>سجل المبيعات</h3>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>القالب</th>
+                  <th>العميل</th>
+                  <th>الصيغة</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>التاريخ</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═══ Template Add/Edit Modal ═══ -->
+  <div class="dash-modal-overlay" id="templateModal">
+    <div class="dash-modal">
+      <h2><span>إضافة قالب جديد</span> <button class="modal-close" onclick="DashboardPage.closeTemplateModal()">✕</button></h2>
+      <form id="templateForm">
+        <div class="form-group">
+          <label class="form-label">اسم القالب</label>
+          <input type="text" name="tplName" class="form-input" required placeholder="مثال: دعوة زفاف ملكية">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">الفئة</label>
+            <select name="tplCategory" class="form-select">
+              <option value="birth">مواليد</option>
+              <option value="birthday">أعياد ميلاد</option>
+              <option value="wedding">زواج</option>
+              <option value="graduation">تخرج</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">سعر PDF (ر.ع)</label>
+            <input type="number" name="tplPricePdf" class="form-input" step="0.5" value="3">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">لون الخلفية</label>
+            <input type="color" name="tplBgColor" value="#FAF5FF" style="width:100%;height:40px;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">لون النص</label>
+            <input type="color" name="tplTextColor" value="#1A1A2E" style="width:100%;height:40px;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">لون التمييز</label>
+            <input type="color" name="tplAccentColor" value="#D4AF37" style="width:100%;height:40px;">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">سعر الصورة (ر.ع)</label>
+            <input type="number" name="tplPriceImg" class="form-input" step="0.5" value="2">
+          </div>
+          <div class="form-group">
+            <label class="form-label">صورة خلفية القالب (اختياري)</label>
+            <input type="file" id="tplImage" name="tplImage" class="form-input" accept="image/*">
+            <input type="hidden" name="tplImageData" id="tplImageData">
+          </div>
+        </div>
+        <div id="tplImagePreviewContainer" style="margin-top:-0.5rem;margin-bottom:1rem;display:none;position:relative;width:100px;height:133px;border-radius:6px;border:1px dashed var(--clr-border);overflow:hidden;">
+          <img id="tplImagePreview" style="width:100%;height:100%;object-fit:cover;">
+          <button type="button" id="btnRemoveTplImage" style="position:absolute;top:2px;right:2px;background:rgba(239,68,68,0.8);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;border:none;">✕</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">عنوان افتراضي</label>
+          <input type="text" name="tplTitle" class="form-input" placeholder="دعوة زفاف">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الأسماء</label>
+          <input type="text" name="tplNames" class="form-input" placeholder="أحمد و نورة">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">التاريخ</label>
+            <input type="text" name="tplDate" class="form-input" placeholder="٢٠٢٥/٠٣/١٥">
+          </div>
+          <div class="form-group">
+            <label class="form-label">الوقت</label>
+            <input type="text" name="tplTime" class="form-input" placeholder="٨:٠٠ مساءً">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المكان</label>
+          <input type="text" name="tplLocation" class="form-input" placeholder="فندق شانغريلا، مسقط">
+        </div>
+        <div class="form-group">
+          <label class="form-label">نص إضافي</label>
+          <textarea name="tplExtra" class="form-input" rows="2" placeholder="يتشرف آل ... بدعوتكم"></textarea>
+        </div>
+        <div class="form-group" style="margin-top:1rem;border-top:1px solid var(--clr-border);padding-top:1rem;">
+          <label class="form-label">📌 الحقول التي يسمح للعميل بتعديلها:</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.5rem;">
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_title" checked style="width:16px;height:16px;">
+              العنوان الافتراضي
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_names" checked style="width:16px;height:16px;">
+              الأسماء
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_date" checked style="width:16px;height:16px;">
+              التاريخ
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_time" checked style="width:16px;height:16px;">
+              الوقت
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_location" checked style="width:16px;height:16px;">
+              المكان
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:var(--fs-sm);cursor:pointer;">
+              <input type="checkbox" name="edit_extra" checked style="width:16px;height:16px;">
+              نص إضافي
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">💾 حفظ</button>
+          <button type="button" class="btn" style="background:var(--clr-surface-alt);color:var(--clr-text);" onclick="DashboardPage.closeTemplateModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
